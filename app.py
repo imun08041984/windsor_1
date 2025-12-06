@@ -8,6 +8,7 @@ from wtforms import StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired, Email
 from datetime import datetime
 import hashlib
+import dotenv import load_dotenv
 
 # --------------------------- Flask App Setup -----------------------------
 app = Flask(__name__)
@@ -16,6 +17,9 @@ app.secret_key = "mykey123"  # Required for Flask-WTF forms
 # SQLite database (placeholder). Replace with Oracle later if needed.
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///messages.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.secret_key = os.getenv('SECRET_KEY', 'default_secret_key')  # fallback to default if not set
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///messages.db')  # default to SQLite in development
+
 
 db = SQLAlchemy(app)
 
