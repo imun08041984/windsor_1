@@ -1,0 +1,13 @@
+# ---------------------------- requirements.txt ----------------------------
+# flask
+# flask-wtf
+# flask_sqlalchemy
+# sqlalchemy
+# python-dotenv
+# oracledb # (commented) install later when you integrate Oracle
+#Flask
+#Flask_SQLAlchemy
+#Flask_WTF
+#WTForms
+#email_validator
+#gunicorn

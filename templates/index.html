@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section text-center text-white d-flex align-items-center justify-content-center">
+  <div class="hero-content">
+    <h2 class="display-5 fw-bold">Your Ultimate Guide to Study Abroad</h2>
+    <p class="lead">We help international students find the best courses, universities and funding.</p>
+    <a class="btn btn-primary btn-lg mt-3" href="/services" style="color: #ffcc00;">
+    Get Free Consultation
+</a>
+  </div>
+</section>
+
+<!-- Study Options Section -->
+<section class="study-options py-5">
+  <div class="container">
+    <div class="row text-center align-items-stretch">
+
+      <!-- Universities Card -->
+      <div class="col-md-6 mb-4 d-flex">
+        <div class="option-card flex-fill">
+          <h3 class="option-title">Universities</h3>
+          <ul class="option-list">
+            <li><a href="#">Find a University</a></li>
+            <li><a href="#">Ranking</a></li>
+            <li><a href="#">Top Universities</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Courses Card -->
+      <div class="col-md-6 mb-4 d-flex">
+        <div class="option-card flex-fill">
+          <h3 class="option-title">Courses</h3>
+          <ul class="option-list">
+            <li><a href="#">Foundation</a></li>
+            <li><a href="#">Undergraduate</a></li>
+            <li><a href="#">Postgraduate</a></li>
+            <li><a href="#">Research</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Popular Faculties -->
+<section class="mb-5">
+  <h3 class="mb-3">Popular Faculties</h3>
+  <ul class="list-group">
+    {% for f in faculties %}
+      <li class="list-group-item">{{ f }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<!-- Featured Universities Section -->
+<!-- Featured Universities - Continuous Scrolling Carousel -->
+<section class="mb-5">
+  <h3 class="text-center mb-4 text-primary">Featured Universities</h3>
+  
+  <div class="university-marquee">
+    <div class="university-track">
+      <!-- Add your logos here -->
+      <img src="{{ url_for('static', filename='images/NSU.png') }}" alt="University 1" class="logo-item">
+      <img src="{{ url_for('static', filename='images/BRAC.png') }}" alt="University 2" class="logo-item">
+      <img src="{{ url_for('static', filename='images/university3.png') }}" alt="University 3" class="logo-item">
+      <img src="{{ url_for('static', filename='images/university4.png') }}" alt="University 4" class="logo-item">
+      <img src="{{ url_for('static', filename='images/university5.png') }}" alt="University 5" class="logo-item">
+      
+      <!-- Repeat logos to make infinite effect -->
+      <img src="{{ url_for('static', filename='images/university1.png') }}" alt="University 1" class="logo-item">
+      <img src="{{ url_for('static', filename='images/university2.png') }}" alt="University 2" class="logo-item">
+      <img src="{{ url_for('static', filename='images/university3.png') }}" alt="University 3" class="logo-item">
+      <img src="{{ url_for('static', filename='images/university4.png') }}" alt="University 4" class="logo-item">
+      <img src="{{ url_for('static', filename='images/university5.png') }}" alt="University 5" class="logo-item">
+    </div>
+  </div>
+</section>
+
+<!-- Students Experience / Testimonials Section -->
+<section class="mb-5 bg-light p-4 rounded shadow-sm">
+  <h3 class="text-center mb-4 text-primary">Students’ Experience</h3>
+
+  <!-- Carousel for floating testimonial cards -->
+  <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <!-- Testimonial 1 -->
+      <div class="carousel-item active">
+        <div class="d-flex flex-column flex-md-row justify-content-center align-items-center">
+          <img src="{{ url_for('static', filename='images/student1.jpg') }}" alt="Student 1" class="rounded-circle testimonial-img m-3">
+          <p class="testimonial-text m-3">
+            "Thanks to this consultancy, I got admission to my dream university abroad. The guidance was exceptional!" – <strong>John D.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="carousel-item">
+        <div class="d-flex flex-column flex-md-row justify-content-center align-items-center">
+          <img src="{{ url_for('static', filename='images/student2.jpg') }}" alt="Student 2" class="rounded-circle testimonial-img m-3">
+          <p class="testimonial-text m-3">
+            "Professional support and clear guidance throughout the process. Highly recommended!" – <strong>Maria K.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="carousel-item">
+        <div class="d-flex flex-column flex-md-row justify-content-center align-items-center">
+          <img src="{{ url_for('static', filename='images/student3.jpg') }}" alt="Student 3" class="rounded-circle testimonial-img m-3">
+          <p class="testimonial-text m-3">
+            "I felt confident submitting my documents thanks to their expert review. My visa process was smooth." – <strong>Ahmed R.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Add more testimonials as needed -->
+    </div>
+
+    <!-- Carousel Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- How it Works / Roadmap -->
+<section class="mb-5">
+  <h3 class="mb-3">How it Works</h3>
+  <ol class="list-group list-group-numbered">
+    <li class="list-group-item">Free Consultation</li>
+    <li class="list-group-item">Shortlist Universities</li>
+    <li class="list-group-item">Application & Document Review</li>
+    <li class="list-group-item">SOP & LOR Review</li>
+    <li class="list-group-item">Visa Support & Accommodation</li>
+  </ol>
+</section>
+
+{% endblock %}

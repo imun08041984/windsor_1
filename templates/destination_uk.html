@@ -1,0 +1,230 @@
+﻿{% extends 'base.html' %}
+{% block title %}Study in the UK – Windsor Education Consultant{% endblock %}
+
+{% block content %}
+<!-- Link to UK-specific CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/uk.css') }}">
+
+<!-- Block 1: Hero Banner with Flag image & overlay text -->
+<section class="uk-hero">
+  <img src="{{ url_for('static', filename='images/uk_flag.jpg') }}" alt="UK Flag Background">
+  <div class="uk-hero-text">
+    <h1>{{ info.headline }}</h1>
+    <p>{{ info.content }}</p>
+  </div>
+</section>
+
+<!-- Block 2: Why Study in the UK -->
+<section class="uk-block uk-why-study">
+  <div class="container">
+    <h2>Why Study in the UK?</h2>
+    <div class="content">
+      <p>The United Kingdom offers world-renowned universities, shorter course durations, and strong international recognition.</p>
+      <div class="features">
+        <div class="feature">
+          <img src="{{ url_for('static', filename='images/top_universities.jpg') }}" alt="Feature Image">
+          <h3>Top Ranked Universities</h3>
+          <p>Study at globally recognised institutions with strong research culture.</p>
+        </div>
+        <div class="feature">
+          <img src="{{ url_for('static', filename='images/short_course.jpg') }}" alt="Feature Image">
+          <h3>Shorter Course Duration</h3>
+          <p>Complete many programmes faster, reducing cost and time.</p>
+        </div>
+        <div class="feature">
+          <img src="{{ url_for('static', filename='images/opportunites.jpg') }}" alt="Feature Image">
+          <h3>Global Exposure & Work Opportunities</h3>
+          <p>Access internships, post-study work options & a multicultural environment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block 3: University Selection & Dynamic Card -->
+<section class="uk-block uk-university-selection">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h3>Select a University to Learn More</h3>
+        <!-- Dropdown for selecting university -->
+        <select id="universitySelect" class="form-select">
+          <option value="">-- Choose a University --</option>
+          <option value="amity">Amity University London</option>
+          <option value="aub">Arts University Bournemouth (AUB)</option>
+          <option value="aston">Aston University Birmingham</option>
+          <option value="bangor">Bangor University</option>
+          <option value="birkbeck">Birkbeck University of London</option>
+          <option value="bcu">Birmingham City University (BCU)</option>
+        </select>
+      </div>
+
+      <div class="col-md-8" id="universityDetails" style="display: none;">
+        <!-- University Information Card -->
+        <div class="card" id="universityCard">
+          <div class="card-body">
+            <h4 id="universityName"></h4>
+            <p id="universityDescription"></p>
+            <a id="universityLink" target="_blank" class="btn btn-primary">Visit Website</a>
+            <div id="logoPreview" class="mt-3"></div>
+            <!--<input type="file" id="logoUpload" class="form-control mt-3" accept="image/*" />-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block 4: Cost of Study -->
+<section class="uk-block uk-cost-study">
+  <div class="container">
+    <h2>Cost of Study in the UK</h2>
+    <p>Below are typical tuition costs for international students (modifiable):</p>
+    <table class="cost-table">
+      <thead>
+        <tr><th>Programme</th><th>Approximate Annual Fee (GBP)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Foundation</td><td>£8,000 – £12,000</td></tr>
+        <tr><td>Undergraduate</td><td>£12,000 – £20,000</td></tr>
+        <tr><td>Postgraduate</td><td>£14,000 – £25,000</td></tr>
+        <tr><td>Research / PhD</td><td>£15,000 – £30,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Block 5: Cost of Living -->
+<section class="uk-block uk-cost-living">
+  <div class="container">
+    <h2>Cost of Living in the UK</h2>
+    <div class="living-wrapper">
+      <img src="{{ url_for('static', filename='images/living_uk.jpg') }}" alt="Living in UK">
+      <div class="living-details">
+        <p>Typical living expenses for international students: from ~£900 to £1,400 per month (depending on location).</p>
+        <ul>
+          <li>Accommodation: £400 – £800</li>
+          <li>Food & Groceries: £150 – £300</li>
+          <li>Transport: £50 – £150</li>
+          <li>Miscellaneous: £100 – £200</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block 6: Admission Requirements -->
+<section class="uk-block uk-admission">
+  <div class="container">
+    <h2>Admission Requirements</h2>
+    <p>Requirements vary by institution and programme, but typically include:</p>
+    <ul>
+      <li>Completed high school / equivalent qualification</li>
+      <li>Strong transcripts and academic results</li>
+      <li>Statement of Purpose (SOP)</li>
+      <li>Letters of Recommendation (LOR)</li>
+      <li>Valid English language test (see next section)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block 7: Language Requirements -->
+<section class="uk-block uk-language">
+  <div class="container">
+    <h2>Language Requirements</h2>
+    <div class="scores-grid">
+      <div class="score-card">
+        <h3>IELTS</h3>
+        <p>Minimum band 6.0 – 6.5 (varies by institution)</p>
+      </div>
+      <div class="score-card">
+        <h3>PTE</h3>
+        <p>Minimum score 58 – 65</p>
+      </div>
+      <div class="score-card">
+        <h3>TOEFL</h3>
+        <p>Minimum score 80 – 90</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  // University data
+  const universities = {
+    amity: {
+      name: 'Amity University London',
+      description: 'Amity University London offers globally recognised business and management degrees designed for career-driven students. Located in the heart of London, the university focuses on practical learning, industry exposure, and strong employability outcomes.',
+      website: 'https://www.amity.edu/london/',
+    },
+    aub: {
+      name: 'Arts University Bournemouth (AUB)',
+      description: 'Arts University Bournemouth is one of the UK\'s leading specialist creative universities, known for art, design, media, and performance. With industry-standard facilities and a highly collaborative creative community, AUB provides an inspiring environment.',
+      website: 'https://www.aub.ac.uk/',
+    },
+    aston: {
+      name: 'Aston University Birmingham',
+      description: 'Aston University is a research-active institution renowned for business, engineering, and health sciences. Located in Birmingham, it offers excellent placement opportunities and strong industry partnerships.',
+      website: 'https://www.aston.ac.uk/',
+    },
+    bangor: {
+      name: 'Bangor University',
+      description: 'Bangor University is known for its beautiful coastal setting, exceptional student satisfaction, and strong academic reputation in psychology, ocean sciences, and business.',
+      website: 'https://www.bangor.ac.uk/',
+    },
+    birkbeck: {
+      name: 'Birkbeck University of London',
+      description: 'Birkbeck, University of London is unique for its evening teaching model, allowing students to work while they study. A member of the prestigious University of London.',
+      website: 'https://www.bbk.ac.uk/',
+    },
+    bcu: {
+      name: 'Birmingham City University (BCU)',
+      description: 'Birmingham City University provides practical, career-focused degrees across business, engineering, arts, and health. With modern facilities and strong industry links, BCU prepares students with hands-on experience and professional skills.',
+      website: 'https://www.bcu.ac.uk/',
+    }
+  };
+
+  // Handle university selection
+  document.getElementById('universitySelect').addEventListener('change', function() {
+    const selectedUniversity = this.value;
+    if (selectedUniversity && universities[selectedUniversity]) {
+      const university = universities[selectedUniversity];
+      
+      // Update university card with data
+      document.getElementById('universityName').textContent = university.name;
+      document.getElementById('universityDescription').textContent = university.description;
+      document.getElementById('universityLink').href = university.website;
+      document.getElementById('universityDetails').style.display = 'block';
+      
+      // Clear logo preview if a new university is selected
+      document.getElementById('logoPreview').innerHTML = '';
+    } else {
+      document.getElementById('universityDetails').style.display = 'none';
+    }
+  });
+
+  // Handle logo upload preview
+  document.getElementById('logoUpload').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        img.alt = 'University Logo';
+        img.style.maxWidth = '200px';
+        img.style.marginTop = '10px';
+        document.getElementById('logoPreview').innerHTML = '';
+        document.getElementById('logoPreview').appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      alert('Please select a valid image file.');
+    }
+  });
+</script>
+
+
+{% endblock %}
+

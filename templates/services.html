@@ -1,0 +1,118 @@
+﻿<!-- templates/services.html -->
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Inline Page Styling -->
+<style>
+  .services-hero {
+    background: linear-gradient(to bottom right, #003366, #0055aa);
+    color: white;
+    padding: 4rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .services-hero h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  .services-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+
+  .service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+    border: none;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+    color: #0055aa;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h5 {
+    color: #003366;
+    font-weight: 600;
+  }
+
+  .service-card ul {
+    padding-left: 1.2rem;
+  }
+
+  .service-card ul li {
+    margin-bottom: 0.4rem;
+  }
+
+  .cta-box {
+    background: #eef5ff;
+    padding: 2.5rem;
+    border-radius: 14px;
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  .cta-box h3 {
+    color: #003366;
+    font-weight: 700;
+  }
+</style>
+
+<!-- Hero Section -->
+<section class="services-hero">
+  <h2>Our Expert Study Abroad Services</h2>
+  <p>Your journey to study overseas begins here — with expert guidance at every step.</p>
+</section>
+
+<!-- Dynamic Service Cards -->
+<div class="row g-4">
+  {% for s in services %}
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100 service-card p-3">
+
+      <!-- Icon logic example – replace icons based on service names -->
+      {% if "Consultation" in s %}
+        <i class="fas fa-user-graduate service-icon"></i>
+      {% elif "Application" in s %}
+        <i class="fas fa-file-alt service-icon"></i>
+      {% elif "Visa" in s %}
+        <i class="fas fa-passport service-icon"></i>
+      {% else %}
+        <i class="fas fa-check-circle service-icon"></i>
+      {% endif %}
+
+      <h5 class="card-title text-primary">{{ s }}</h5>
+      <p class="card-text">
+        Our {{ s.lower() }} service ensures students receive end-to-end guidance, expert recommendations, 
+        and reliable support tailored to their education goals.
+      </p>
+
+      <ul>
+        <li>Personalized step-by-step guidance</li>
+        <li>Support from certified counsellors</li>
+        <li>Document review & accuracy checks</li>
+        <li>Smooth, stress-free process</li>
+      </ul>
+
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- CTA Section -->
+<section class="cta-box">
+  <h3>Need Personalized Guidance?</h3>
+  <p>Book a free consultation with our expert advisors and begin your study abroad journey with confidence.</p>
+  <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Book a Consultation</a>
+</section>
+
+{% endblock %}

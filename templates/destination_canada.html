@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Study in Canada – Windsor Education Consultant{% endblock %}
+
+{% block content %}
+<!-- Canada-specific stylesheet -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/canada.css') }}">
+
+<!-- Block 1: Hero Banner -->
+<section class="ca-hero">
+  <!--<img src="{{ url_for('static', filename='images/canada_flag.jpg') }}" alt="Canada Flag Background">-->
+  <div class="ca-hero-text">
+    <h1>{{ info.headline }}</h1>
+    <p>{{ info.content }}</p>
+  </div>
+</section>
+
+<!-- Block 2: Why Study in Canada -->
+<section class="ca-block ca-why-study">
+  <div class="container">
+    <h2>Why Study in Canada?</h2>
+    <p>Canada is one of the most preferred destinations for international students due to its high-quality education, cultural diversity, and excellent post-study work opportunities.</p>
+
+    <div class="features">
+      <div class="feature">
+        <img src="{{ url_for('static', filename='images/feature-canada-1.jpg') }}" alt="Top Institutions in Canada">
+        <h3>World-Class Institutions</h3>
+        <p>Canadian universities rank among the world’s best with global recognition and academic excellence.</p>
+      </div>
+
+      <div class="feature">
+        <img src="{{ url_for('static', filename='images/feature-canada-2.jpg') }}" alt="Affordable Tuition">
+        <h3>Affordable Tuition & Living</h3>
+        <p>Canada offers one of the best returns on investment with affordable tuition fees and manageable living costs.</p>
+      </div>
+
+      <div class="feature">
+        <img src="{{ url_for('static', filename='images/feature-canada-3.jpg') }}" alt="Post Study Work Opportunities">
+        <h3>Post-Study Work Opportunities</h3>
+        <p>Students can gain valuable work experience through the Post-Graduation Work Permit (PGWP) program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block 3: Cost of Study -->
+<section class="ca-block ca-cost-study">
+  <div class="container">
+    <h2>Cost of Study in Canada</h2>
+    <p>Below are the approximate annual tuition costs for international students:</p>
+
+    <table class="cost-table">
+      <thead>
+        <tr><th>Programme</th><th>Approximate Annual Fee (CAD)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Diploma / Certificate</td><td>CAD 13,000 – 18,000</td></tr>
+        <tr><td>Undergraduate</td><td>CAD 18,000 – 25,000</td></tr>
+        <tr><td>Postgraduate</td><td>CAD 20,000 – 30,000</td></tr>
+        <tr><td>Doctoral (PhD)</td><td>CAD 7,000 – 15,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Block 4: Cost of Living -->
+<section class="ca-block ca-cost-living">
+  <div class="container">
+    <h2>Cost of Living in Canada</h2>
+    <div class="living-wrapper">
+      <img src="{{ url_for('static', filename='images/living_canada.jpg') }}" alt="Canadian Lifestyle">
+      <div class="living-details">
+        <p>Living costs vary depending on the city, but most students require between CAD 1,000 – 1,800 per month for accommodation and personal expenses.</p>
+        <ul>
+          <li>Accommodation: CAD 500 – 900</li>
+          <li>Food & Groceries: CAD 250 – 400</li>
+          <li>Transportation: CAD 80 – 150</li>
+          <li>Miscellaneous: CAD 100 – 200</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block 5: Admission Requirements -->
+<section class="ca-block ca-admission">
+  <div class="container">
+    <h2>Admission Requirements</h2>
+    <p>To apply for a Canadian university or college, you’ll typically need:</p>
+    <ul>
+      <li>Academic transcripts and certificates</li>
+      <li>Statement of Purpose (SOP)</li>
+      <li>Letters of Recommendation (LORs)</li>
+      <li>Proof of English or French proficiency</li>
+      <li>Valid passport and study permit documents</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block 6: Language Requirements -->
+<section class="ca-block ca-language">
+  <div class="container">
+    <h2>Language Requirements</h2>
+    <div class="scores-grid">
+      <div class="score-card">
+        <h3>IELTS</h3>
+        <p>Minimum overall band 6.0 – 6.5 (varies by institution)</p>
+      </div>
+      <div class="score-card">
+        <h3>PTE</h3>
+        <p>Minimum score 58 – 65</p>
+      </div>
+      <div class="score-card">
+        <h3>TOEFL</h3>
+        <p>Minimum score 80 – 90 (iBT)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

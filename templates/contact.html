@@ -1,0 +1,47 @@
+<!-- templates/contact.html -->
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="mb-5 text-center">
+  <h2 class="fw-bold text-primary">Contact Us</h2>
+  <p class="lead">We’d love to hear from you! Fill out the form below and our team will get back to you soon.</p>
+</section>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form method="post">
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.name.label(class="form-label") }}
+            {{ form.name(class="form-control", placeholder="Enter your full name") }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control", placeholder="Enter your email address") }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.message.label(class="form-label") }}
+            {{ form.message(class="form-control", rows="5", placeholder="Your message or inquiry") }}
+          </div>
+
+          <div class="text-center">
+            {{ form.submit(class="btn btn-primary px-4") }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="mt-5 text-center">
+  <h4>📍 Our Office</h4>
+  <p>123 Global Tower, Dhaka, Bangladesh</p>
+  <p>📞 +880-1234-567890 | ✉️ contact@yourcompany.example</p>
+</section>
+
+{% endblock %}

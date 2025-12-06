@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, Admin!</p>
+
+    <div class="mt-4">
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-danger">Logout</a>
+    </div>
+<div class="cards">
+    <div class="card">Total Messages: {{ total_messages }}</div>
+    <div class="card">Total Users: {{ total_users }}</div>
+</div>
+</div>
+{% endblock %}

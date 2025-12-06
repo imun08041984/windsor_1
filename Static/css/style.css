@@ -1,0 +1,460 @@
+<style>
+  body {
+    font-family: 'Roboto', sans-serif;
+  }
+
+/*====================================== Site Top Part Design wher Logo and site navigation panel remains (Styling) ================================ */
+.site-header {
+  position: fixed;      /* Fixes header to top */
+  top: 0;               /* Top of viewport */
+  left: 0;              /* Align left */
+  width: 100%;          /* top part bottom line width right to left & Windsor Logog positioning Full width */
+  z-index: 99;        /* Stay above all content */
+  background-color: #ffffff;  /* keep existing color */
+  border-bottom: 30px solid #e5e5e5;	/*top part bottom line*/
+  padding: 0 40px;
+  height: 100px;        /* Adjusting height of header portion */
+  display: flex;
+  align-items: center;
+}
+
+.smart-header {
+  background-color: #66CC66;	/* Site Header #A52A2A=Brown Color, #66CC66=Green Color*/
+  height: 110px;
+  padding: 100px 40px;		/*distance from browser tab*/
+  border-bottom: 5px solid #8B1A1A;
+  position: fixed;
+  width: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  top: 0;
+}
+
+/*----------------Separator for Site Header and Hero Section---------------*/
+body {
+  padding-top: 105px;
+}
+
+/* Logo---May be erased without significant impact because .site-header .logo img works better */
+.smart-header .logo img {
+  height: 100px;
+  width: auto;
+  margin-left: 0px;
+ }
+
+/*.site-header .logo img {
+  /*height: 80%; /* Makes the logo height inside site header equal to header height */
+  /*width: 15%;	/* if width: auto is set logo will take large size*/ 
+  /*object-fit: contain;
+/*}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+
+/*===================================== style for Dropdown items ========================================== */
+/* DROPDOWN */
+
+/*.main-nav .nav-list > li > a:hover::after {
+/* width: 100%;
+/*}
+
+/*.main-nav .nav-list > li > a:hover {
+/*  color: #ffd700;
+/*}
+
+.dropdown {
+  position: relative;
+}
+
+/*------------ Dropdown container ------------------------*/
+/* ===== Dropdown Styling (Revised) pattern-1===== */
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background-color: #f8f8f8; /* light grey background instead of white */
+  min-width: max-content;     /* dynamic width */
+  padding: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+  white-space: nowrap;
+}
+
+.dropbtn {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  display: inline-block;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.dropbtn:hover {
+  color:  #00CC00;
+}
+
+/* Dropdown Box */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background: linear-gradient(180deg, #ffffff, #f0f0f0); /* subtle gradient */
+  color: #333333; /* text color */
+  min-width: max-content;
+  padding: 10px 0;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.2); /* softer shadow */
+  border-radius: 10px;
+  z-index: 1000;
+  white-space: nowrap;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+
+/* Dropdown menu pattern-2 */
+.dropdown-menu {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: #ffffff;
+  min-width: 220px;
+  border-radius: 10px;
+  padding: 15px 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  display: none;
+  animation: fadeIn .3s ease;
+  z-index: 1000;
+}
+
+/*----------creats drop down list----------*/
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/*---drop down list animation for destination and scholarship-----*/
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 18px;
+  color: #222;
+  font-size: 1rem;
+  font-weight: 200;
+  text-decoration: none;
+  transition: background .3s, padding-left .3s;
+}
+
+
+/*----------drop down menu get highlighted by yellow-------------*/
+.dropdown-menu li a:hover {
+  background: #ffd700;
+  padding-left: 25px;
+}
+
+/* FadeIn animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/*====================================== NAV LIST ======================================================================== */
+/* -------------------- Premium Dropdown Styling (Improved Visibility) ---------------------- */
+nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  position: relative;
+}
+
+/*--------arranging side by side-----*/
+.main-nav .nav-list {
+  list-style: none;
+  display: flex;	
+  gap: 25px;            /* Equal spacing */
+  margin: 0;		/* Moves up and down*/	
+  padding: 10;
+}
+
+.main-nav .nav-list > li >a  {				/*.main-nav .nav-list > li > a
+  text-decoration: none;
+  color: #2E8B57;	/*#2E8B57=Seagreen,#ffffff*/
+  font-size: 1.1rem;
+  font-weight: 600;
+  /*padding: 10px 5px;
+  position: relative;
+  transition: color .3s ease;
+  margin:0;
+  display: flex;	/*position of arrow button*/
+  list-style: none;
+  padding:10;
+  gap:15px;
+}
+
+.main-nav .nav-list > li > a:hover {
+  color: #ffd700;	/*#ffd700=yellow*/
+}
+
+
+/* University Logos Floating Animation */
+.university-logos {
+  animation: floatLogos 15s linear infinite;
+}
+
+.logo-item {
+  width: 120px; /* adjust size */
+  transition: transform 0.3s;
+}
+
+.logo-item:hover {
+  transform: scale(1.2);
+}
+
+@keyframes floatLogos {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-20px); }
+  100% { transform: translateX(0); }
+}
+
+/* Continuous scrolling marquee for university logos */
+.university-marquee {
+  overflow: hidden; /* hide scrollbars */
+  width: 100%;
+  background-color: #f8f9fa;
+  padding: 2rem 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.university-track {
+  display: flex;
+  width: max-content; /* allows continuous scrolling */
+  animation: scrollLogos 20s linear infinite;
+}
+
+/*-------------------Start point of styling Logos of different universities that floats -------------*/
+.logo-item {
+  width: 120px; /* logo size */
+  margin: 0 2rem;
+  transition: transform 0.3s ease;
+}
+.logo-item:hover {
+  transform: scale(1.2); /* hover zoom effect */
+}
+
+@keyframes scrollLogos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* adjust for seamless loop */
+}
+/*---------End of styling Logos of different universities that floats----*/
+
+
+/*========================================Start of Theme design================================================================= */
+/* ===== Hero Section (Full Width, No Padding on Sides) ===== */
+.hero-section {
+  width: 100vw;              			/* full viewport width */
+  /*height: calc(50vw * 0.65);*/
+  margin-left: calc(50% - 50vw); 		/* remove Bootstrap's left padding offset */
+  margin-right: calc(50% - 50vw); 		/* remove Bootstrap's right padding offset */
+  height: 60vh;
+  background-image: url('../images/student_1.jpg');
+  background-size: cover;/*cover;contain;*/
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+  border-radius: 150; /* ensures edges are sharp and aligned with viewport */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;	/*Your ultimate...............*/
+  padding: 5rem;
+  margin-top: 400px;
+  margin-left: 100px;
+}
+
+
+/* Optional dark overlay */
+/*.hero-section::before {
+/*  content: "";
+/*  position: absolute;
+/*  top: 0;
+/*  left: 0;
+/*  width: 100%;
+/*  height: 100%;
+/*  background: rgba(0, 0, 0, 0.45);
+/*  z-index: 1;
+/*}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+.hero h2 {
+    font-size: 5.5rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: #52D017;	/*yellow green=#52D017, #e6e6e6*/
+  }
+
+/*-----------------Styling Button for Get free consultation------------*/
+.btn-primary {
+    background-color:#ffcc00;		/*#004080-dark blue*/
+    color: #002b5c;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+ .btn-primary:hover {
+    background-color: #52D017;	/*yellow green=#52D017, #ffd633*/
+    transform: scale(1.05);
+  }
+/*-----------------End of block-Styling Button for Get free consultation------------*/
+
+
+/*========================================End of Theme design================================================================= */
+
+/*========================================Decoration for Study Options Section ================================================= */
+
+/*------additional background screen--------------------*/
+/*.study-options {
+/*  background: linear-gradient(135deg, #f0f4ff, #ffffff);
+/*  padding: 60px 0;
+/*  border-top: 5px solid #e3e9ff;
+/*}
+
+/*-------Extra padding for university and course----------------*/
+.option-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  padding: 30px 20px;
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;   /* optional: equal height if content differs */
+}
+
+.option-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(58,123,213,0.2), rgba(0,210,255,0.2));
+  transition: all 0.6s ease;
+}
+
+/*-----------Animation on option card------*/
+.option-card:hover::before {
+  left: 100%;
+}
+
+/*---------style for option title-------------*/
+.option-title {
+  color: #004aad;
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.option-list {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0 0;
+  opacity: 20;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+/*---------contents moves up and down*--------*/
+.option-card:hover .option-list {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.option-list li {
+  margin: 10px 0;
+}
+
+.option-list li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.option-list li a:hover {
+  color: #0078ff;
+}
+
+/*===========================================================End of Section================================================================*/
+
+/* ============================== Watermarked Footer Image for All Pages ================================================================= */
+.site-footer {
+  position: relative;
+  background-color: #DAA520; 			/* keep footer readable on top of watermark, #111=black */
+  color: #191970;				/*#fff, All right reserved*/
+  text-align: center;
+  padding: 20px 20px;
+  overflow: hidden;
+}
+
+/* Add the footer watermark */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  bottom: 10 px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 50%;
+  background: url('../images/windsor_main.jpg') no-repeat center bottom;
+  background-size: contain;
+  opacity: 0.12;              /* subtle watermark effect */
+  pointer-events: none;       /* prevents interference with clicks */
+  z-index: 0;
+}
+
+/* Ensure footer text stays visible above watermark */
+.site-footer * {
+  position: relative;
+  z-index: 1;
+}
+/* ============================== End of Watermarked Footer Image for All Pages ================================================================= */
+
+@media (max-width: 768px) {
+  .uk-why-study .feature {
+    flex: 1 1 100%;
+  }
+  .uk-hero-text h1 {
+    font-size: 1.8rem;
+  }
+  .uk-hero-text p {
+    font-size: 1rem;
+  }
+}
+
+

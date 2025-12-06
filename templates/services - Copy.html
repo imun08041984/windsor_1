@@ -1,0 +1,32 @@
+<!-- templates/services.html -->
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="text-center mb-5">
+  <h2 class="fw-bold text-primary">Our Services</h2>
+  <p class="lead">Comprehensive solutions to guide students through every step of their study abroad journey.</p>
+</section>
+
+<div class="row g-4">
+  {% for s in services %}
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title text-primary">{{ s }}</h5>
+        <p class="card-text">
+          Detailed description about the service: how it helps students, the process involved, and benefits.
+          You can edit this text directly in <code>templates/services.html</code>.
+        </p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<section class="mt-5 text-center">
+  <h3>Need Personalized Guidance?</h3>
+  <p>Book a free consultation with our expert team today.</p>
+  <a href="{{ url_for('contact') }}" class="btn btn-primary">Book a Consultation</a>
+</section>
+
+{% endblock %}

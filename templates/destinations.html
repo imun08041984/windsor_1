@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Block 1: Hero / Flag -->
+<section class="block-1">
+  <img src="{{ url_for('static', filename='images/' + info.flag_image) }}" alt="{{ country }} Flag">
+  <div class="overlay-text">
+    <p>{{ info.block1_text }}</p>
+  </div>
+
+  <style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/uk.css') }}">
+    /* Block container */
+    .block-1 {
+      position: relative;
+      width: 100%;
+      margin-top: 0; /* starts just below navigation */
+    }
+
+/* Make header fixed */
+    header.site-header {
+      margin:0;
+      padding:0;
+      position: relative;
+      width: 100%;
+      z-index: 10;
+      /*background-color: #fff; /* optional: header background */
+    }
+
+/* Ensure content below header is not hidden */
+    .block-1 {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+	/*padding-top: 50px; /* same height as header, adjust if header is taller */
+    }
+
+    /* Flag image stretched full width */
+    .block-1 img {
+      width: 100vw;
+      margin-left: calc(50% - 50vw); /* remove Bootstrap's left padding offset */
+      margin-right: calc(50% - 50vw); /* remove Bootstrap's right padding offset */
+      height: 250px; /* adjust as needed */
+      object-fit: cover; /* cover entire width and height */
+      opacity: 0.25; /* light watermark effect */
+      display: block;
+      /*margin: 0;*/
+    }
+
+    /* Overlay text */
+    .block-1 .overlay-text {
+      position: absolute;
+      top: 80%;  /* vertical center */
+      left: 50%; /* horizontal center */
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #222; /* dark text for contrast */
+      font-size: 2rem;
+      font-weight: bold;
+      width: 90%; /* wrap text nicely */
+    }
+
+    /* Responsive text */
+    @media (max-width: 868px) {
+      .block-1 .overlay-text {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</section>
+
+<!-- Block 2: Why Study in Country -->
+<section class="block-2 container">
+  <h2>Why Study in {{ country }}</h2>
+  <p>{{ info.block2_text }}</p>
+  <!-- Placeholder for future graphs -->
+  <div class="graph-placeholder">[Graph / Image]</div>
+</section>
+
+<!-- Block 3: Cost of Study -->
+<section class="block-3 container">
+  <h2>Cost of Study</h2>
+  <table>
+    <tr><th>Program</th><th>Cost</th></tr>
+    {% for item in info.block3_costs %}
+    <tr><td>{{ item.program }}</td><td>{{ item.cost }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+<!-- Block 4: Cost of Living -->
+<section class="block-4 container">
+  <h2>Cost of Living</h2>
+  <p>{{ info.block4_living_cost }}</p>
+  <div class="graph-placeholder">[Graph / Pie chart placeholder]</div>
+</section>
+
+<!-- Block 5: Admission Requirement -->
+<section class="block-5 container">
+  <h2>Admission Requirements</h2>
+  <p>{{ info.block5_admission }}</p>
+</section>
+
+<!-- Block 6: Language Requirements -->
+<section class="block-6 container">
+  <h2>Language Requirements</h2>
+  <ul>
+    {% for test in info.block6_language %}
+      <li>{{ test.test }}: Minimum Score {{ test.score }}</li>
+    {% endfor %}
+  </ul>
+  <div class="graph-placeholder">[Graph placeholder]</div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+}
+
+.admin-wrapper {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: #111;
+    color: white;
+    padding: 20px 0;
+}
+
+.sidebar .logo {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: #ffcc00;
+}
+
+.sidebar .menu {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar .menu li a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sidebar .menu li a:hover {
+    background: #333;
+}
+
+.logout {
+    color: #ff4444 !important;
+}
+
+/* Main Content */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
